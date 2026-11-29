@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #160c0b;
+  color: #f7e7c5;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  position: relative;
+  padding: 25px;
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+  animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c99b52;
+  pointer-events: none;
+}
+
+.border::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #8e642e;
+}
+
+.page-one {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top, #573024, transparent 55%),
+    #160c0b;
+}
+
+.top-text {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #d8b477;
+  margin-bottom: 20px;
+}
+
+.photo {
+  width: 190px;
+  height: 245px;
+  object-fit: cover;
+  border: 3px solid #c99b52;
+  padding: 5px;
+  border-radius: 100px 100px 10px 10px;
+  box-shadow: 0 0 35px #b77a3433;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(45px, 10vw, 75px);
+  color: #f4d49b;
+  line-height: 1.1;
+  margin-top: 20px;
+}
+
+.amp {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  color: #c99b52;
+  margin: 5px;
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  margin-top: 18px;
+}
+
+.date {
+  color: #d9b77c;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 13px 30px;
+  border: 1px solid #c99b52;
+  color: #f7e7c5;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.btn:hover {
+  background: #c99b52;
+  color: #160c0b;
+  box-shadow: 0 0 25px #c99b5266;
+}
+
+.page-two {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, #42241d, transparent 70%),
+    #160c0b;
+}
+
+.heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  color: #f4d49b;
+  margin-bottom: 15px;
+}
+
+.message {
+  max-width: 430px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+.countdown {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.time-box {
+  border: 1px solid #9c713d;
+  padding: 15px 12px;
+  min-width: 65px;
+  background: #ffffff05;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 25px;
+  font-family: 'Cormorant Garamond', serif;
+  color: #f4d49b;
+}
+
+.time-box span {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.venue {
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 2;
+  color: #d9b77c;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #c99b52;
+  pointer-events: none;
+  animation: heartFall linear forwards;
+  z-index: 5;
+}
+
+@keyframes heartFall {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 400px) {
+  .photo {
+    width: 160px;
+    height: 210px;
+  }
+
+  .countdown {
+    gap: 6px;
+  }
+
+  .time-box {
+    min-width: 58px;
+    padding: 12px 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: INVITATION -->
+
+<section class="page page-one active" id="page1">
+
+  <div class="border"></div>
+
+  <div class="top-text">
+    THE WEDDING INVITATION
+  </div>
+
+  <!-- Replace wedding-photo.jpg with your photo -->
+
+  <img
+    src="wedding-photo.jpg"
+    class="photo"
+    alt="Bride and Groom"
+  >
+
+  <div class="names">
+    Aarav
+    <div class="amp">&</div>
+    Meera
+  </div>
+
+  <div class="subtitle">
+    ARE GETTING MARRIED
+  </div>
+
+  <div class="date">
+    18 DECEMBER 2026
+  </div>
+
+  <button class="btn" onclick="nextPage(2)">
+    OPEN INVITATION
+  </button>
+
+</section>
+
+
+<!-- PAGE 2: WEDDING DETAILS -->
+
+<section class="page page-two" id="page2">
+
+  <div class="border"></div>
+
+  <div class="heading">
+    With Love & Blessings
+  </div>
+
+  <p class="message">
+    Together with our families,<br>
+    we invite you to celebrate<br>
+    the beginning of our forever.
+  </p>
+
+  <div class="names">
+    Aarav & Meera
+  </div>
+
+  <div class="subtitle">
+    THE WEDDING DAY
+  </div>
+
+  <div class="date">
+    18 DECEMBER 2026 · 7:00 PM
+  </div>
+
+  <div class="countdown">
+
+    <div class="time-box">
+      <strong id="days">00</strong>
+      <span>DAYS</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <span>SECONDS</span>
+    </div>
+
+  </div>
+
+  <div class="venue">
+    WEDDING VENUE<br>
+    The Royal Palace<br>
+    Guwahati, Assam, India
+  </div>
+
+  <a
+    class="btn"
+    href="https://wa.me/919876543210?text=Congratulations%20on%20your%20wedding!"
+    target="_blank"
+  >
+    RSVP ON WHATSAPP
+  </a>
+
+  <button class="btn" onclick="nextPage(1)">
+    BACK TO INVITATION
+  </button>
+
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function nextPage(page) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById('page' + page)
+    .classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+
+// LIVE COUNTDOWN
+// Set your wedding date and time here
+
+const weddingDate = new Date(
+  "December 18, 2026 19:00:00"
+).getTime();
+
+function updateCountdown() {
+
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").innerText = "00";
+    document.getElementById("hours").innerText = "00";
+    document.getElementById("minutes").innerText = "00";
+    document.getElementById("seconds").innerText = "00";
+    return;
+  }
+
+  const days = Math.floor(
+    distance / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24))
+    / (1000 * 60 * 60)
+  );
+
+  const minutes = Math.floor(
+    (distance % (1000 * 60 * 60))
+    / (1000 * 60)
+  );
+
+  const seconds = Math.floor(
+    (distance % (1000 * 60)) / 1000
+  );
+
+  document.getElementById("days").innerText = days;
+  document.getElementById("hours").innerText = hours;
+  document.getElementById("minutes").innerText = minutes;
+  document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+
+// FALLING HEARTS
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
